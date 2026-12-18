@@ -30,6 +30,10 @@ def random_string():
     len(TARGET) times. Each time, add random.choice(CHARS) to it.
     """
     # TODO: your code here
+    s = ""
+    for i in range(len(TARGET)):
+        s += random.choice(CHARS)
+    return s
     pass
 
 
@@ -46,6 +50,11 @@ def fitness(s):
     and compare s[i] with TARGET[i]. Keep a counter.
     """
     # TODO: your code here
+    count = 0
+    for i in range(len(TARGET)):
+        if s[i] == TARGET[i]:
+            count += 1
+    return count
     pass
 
 
@@ -64,6 +73,12 @@ def pick_parent(population):
     (Or, if you're curious: max(the_three, key=fitness).)
     """
     # TODO: your code here
+    three = random.sample(population, 3)
+    best = three[0]
+    for x in three:
+        if fitness(x) > fitness(best):
+            best = x
+    return best
     pass
 
 
@@ -78,6 +93,9 @@ def crossover(a, b):
     Hint: use slicing.  half = len(a) // 2   then   a[:half] and b[half:]
     """
     # TODO: your code here
+    half = len(a) // 2
+    child = a[:half] + b[half:]
+    return child
     pass
 
 
@@ -97,6 +115,13 @@ def mutate(s, rate=MUTATION_RATE):
         else:                       add c
     """
     # TODO: your code here
+    new = ""
+    for c in s:
+        if random.random() < rate:
+            new += random.choice(CHARS)
+        else:
+            new += c
+    return new
     pass
 
 
@@ -125,6 +150,23 @@ def main():
         Done!
     """
     # TODO: your code here
+    population = [random_string() for i in range(POP_SIZE)]
+    for generation in range(MAX_GENERATIONS):
+        best = max(population, key=fitness)
+        best_score = fitness(best)
+        print(f"Gen {generation}: {best} ({best_score}/{len(TARGET)})")
+        if best_score == len(TARGET):
+            print("Done!")
+            return
+        new_population = [best]
+        while len(new_population) < POP_SIZE:
+            parent1 = pick_parent(population)
+            parent2 = pick_parent(population)
+            child = crossover(parent1, parent2)
+            child = mutate(child)
+            new_population.append(child)
+        population = new_population
+    print("Did not converge")
     pass
 
 
@@ -164,4 +206,4 @@ if __name__ == "__main__":
 
     print("\nAll tests passed! Now uncomment main() below and run again.")
 
-    # main()
+    main()
