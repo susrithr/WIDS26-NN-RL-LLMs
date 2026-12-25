@@ -54,10 +54,21 @@ class Genome:
         a cycle in the network graph. Considers enabled connections only.
         Self-loops (in_node == out_node) count as cycles."""
         # ===== YOUR CODE HERE =====
-        
-        
-
-        raise NotImplementedError
+        if in_node == out_node:
+            return True
+        queue = deque([out_node])
+        visited = {out_node}
+        while queue:
+            current = queue.popleft()
+            if current == in_node:
+                return True
+            for conn in self.connections.values():
+                if conn.enabled and conn.in_node == current:
+                    neighbor = conn.out_node
+                    if neighbor not in visited:
+                        visited.add(neighbor)
+                        queue.append(neighbor)
+        return False
         # ==========================
 
 
@@ -66,9 +77,49 @@ class Genome:
         Return output node values, ordered by output node id.
         Raise ValueError if len(inputs) != number of input nodes."""
         # ===== YOUR CODE HERE =====
-
-        
-
-
-        raise NotImplementedError
+        input_ids = sorted(
+            node_id for node_id, node in self.nodes.items()
+            if node.type == "input"
+        )
+        if len(inputs) != len(input_ids):
+            raise ValueError("Incorrect number of inputs")
+        values = {
+            node_id: value
+            for node_id, value in zip(input_ids, inputs)
+        }
+        for node_id, node in self.nodes.items():
+            if node.type == "bias":
+                values[node_id] = 1.0
+        indegree = {node_id: 0 for node_id in self.nodes}
+        for conn in self.connections.values():
+            if conn.enabled:
+                indegree[conn.out_node] += 1
+        queue = deque(
+            node_id for node_id in self.nodes
+            if indegree[node_id] == 0
+        )
+        order = []
+        while queue:
+            current = queue.popleft()
+            order.append(current)
+            for conn in self.connections.values():
+                if conn.enabled and conn.in_node == current:
+                    indegree[conn.out_node] -= 1
+                    if indegree[conn.out_node] == 0:
+                        queue.append(conn.out_node)
+        if len(order) != len(self.nodes):
+            raise ValueError("Network contains a cycle")
+        for node_id in order:
+            if self.nodes[node_id].type in ("input", "bias"):
+                continue
+            total = 0.0
+            for conn in self.connections.values():
+                if conn.enabled and conn.out_node == node_id:
+                    total += values[conn.in_node] * conn.weight
+            values[node_id] = activation(total)
+        output_ids = sorted(
+            node_id for node_id, node in self.nodes.items()
+            if node.type == "output"
+        )
+        return [values[node_id] for node_id in output_ids]
         # ==========================
