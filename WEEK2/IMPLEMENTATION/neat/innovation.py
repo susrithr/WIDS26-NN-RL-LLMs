@@ -24,10 +24,13 @@ class InnovationTracker:
         """ rememeber, in a generation, 2 connections A & B are the same if A.in_node==B.in_node && A.out_node==B.out_node"""
 
         # ===== YOUR CODE HERE =====
-
-        
-
-        raise NotImplementedError
+        key = (in_node, out_node)
+        if key in self.conn_innovations:
+            return self.conn_innovations[key]
+        innovation = self.next_innovation
+        self.conn_innovations[key] = innovation
+        self.next_innovation += 1
+        return innovation
         # ==========================
 
     def get_split(
@@ -40,16 +43,20 @@ class InnovationTracker:
         innovation for old_in -> new_node, innov_out for new_node -> old_out.
         """
         # ===== YOUR CODE HERE =====
-
-        
-        raise NotImplementedError
+        if conn_innovation in self.splits:
+            return self.splits[conn_innovation]
+        new_node_id = self.next_node_id
+        self.next_node_id += 1
+        innov_in = self.get_connection_innovation(old_in, new_node_id)
+        innov_out = self.get_connection_innovation(new_node_id, old_out)
+        result = (new_node_id, innov_in, innov_out)
+        self.splits[conn_innovation] = result
+        return result
         # ==========================
 
     def new_generation(self) -> None:
         """Clear the per-generation caches; global counters keep going."""
         # ===== YOUR CODE HERE =====
-
-       
-
-        raise NotImplementedError
+        self.conn_innovations.clear()
+        self.splits.clear()
         # ==========================
