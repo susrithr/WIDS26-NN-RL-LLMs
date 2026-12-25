@@ -5,6 +5,11 @@
 
 >(And please read the entire README before asking doubts )
 
+>Guys, all the Learning material including prompts and skills have been moved to LEARNING-MATERIAL/
+
+>And the coding part sits in IMPLEMENTATION/. 
+>This is the Learning-Materials README. After this, please visit the Implementation-README in /IMPLEMENTATION folder
+
 ---
 
 Right. Week 2. **Now we cook.** 🔥
@@ -75,8 +80,68 @@ Just that the large font and large spacing pushed the page-numbers up a bit : )
 
 ---
 
-## ⚠️ IMPORTANT
+### 🧑‍🏫 How to use the SOCRATIC TUTOR
 
-- I **haven't uploaded the instructions for the Socratic Tutor yet**. I'll upload them very soon.
-- **For now, just read the primer.**
-- **Please IGNORE the Socratic Tutor instructions at the back of the primer.** They're incomplete and shouldn't be followed yet.
+(in your favourite ai agent, like chatgpt go or claude pro: ) (chatgpt free works fine too. claude free requires more accounts :(    )
+
+
+1. **Paste the contents of `SKILL.md`**, and add this line at the end:
+
+   ```
+   These are your tutoring rules. Don't start yet. Reply "OK" and wait for my next message.
+   ```
+
+   Press **Enter**.
+
+2. **In the next message, attach the 3 `.md` files:**
+   - NEAT Primer
+   - Must-answer Question Bank
+   - Model Solutions
+
+   Then paste this after them:
+
+   ```
+   These are the reference files for the session. Don't start yet. Reply "OK" and wait.
+   ```
+
+   Press **Enter**.
+
+3. **In the next message, Paste the contents of `prompt.md`** and press **Enter**. The session starts. 🚀
+
+---
+
+### ⚠️ Hit ChatGPT's "chat is full" limit? (Free users)
+(if you are using claude free, follow the same steps in a new account)
+
+Long tutor sessions can fill up a single chat. Nothing is lost if you save your progress first:
+
+1. **Save regularly.** After each subskill (or whenever the chat feels long), type:
+
+   ```
+   save state
+   ```
+
+   Copy the block it gives you and keep it somewhere (a notes app is fine).
+
+2. **When the chat fills up**, open a **new chat** and redo **steps 1 and 2** (paste `SKILL.md`, then attach the 3 files).
+
+3. **Instead of a fresh start**, paste the contents of `prompt.md`, and add this at the end:
+
+   ```
+   Don't start from the beginning. resume from:
+   <paste your saved block here>
+   ```
+
+   Press **Enter**. The tutor picks up from your next unasked question. ✅
+
+💡 **Still filling up too fast?** In step 2, attach only the **Must-answer Question Bank** and **Model Solutions**, and leave out the NEAT Primer.
+
+---
+
+## 🏁 Finished learning? Implement the algorithm!
+
+The time for reading is over — now we **code**. 💻⚡
+
+Head over to the **Implementation-README** inside the `IMPLEMENTATION/` folder.
+
+👉 **Go. Fast fast fast.** 🏃💨
